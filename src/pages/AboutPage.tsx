@@ -37,8 +37,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </h1>
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
-        <article className="space-y-8 lg:col-span-8">
+      <div className="two-col-area-grid mt-10">
+        <article className="area-primary space-y-8">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
               Professional Introduction
@@ -95,7 +95,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
         </article>
 
-        <aside className="space-y-6 lg:col-span-4">
+        <aside className="area-secondary space-y-6">
           <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="aspect-square overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
               <PortfolioImage

@@ -17,10 +17,10 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#070D19]">
+    <footer className="border-t border-slate-200 bg-white transition-colors duration-200 dark:border-slate-800 dark:bg-[#070D19]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3 md:items-start">
-          <div className="space-y-3">
+        <div className="footer-grid-layout">
+          <div className="footer-area-brand space-y-3">
             <p className="font-display text-lg font-bold text-slate-900 dark:text-white">
               {PROFILE_DATA.name}
             </p>
@@ -32,7 +32,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+          <nav aria-label="Footer navigation" className="footer-area-links text-sm">
             {NAV_ROUTES.map((route) => (
               <a
                 key={route.id}
@@ -45,7 +45,7 @@ export function Footer({ onNavigate }: FooterProps) {
             ))}
           </nav>
 
-          <div className="flex flex-col items-start gap-4 md:items-end">
+          <div className="footer-area-actions">
             <div className="flex items-center gap-3">
               <a
                 href={`mailto:${PROFILE_DATA.email}`}

@@ -56,14 +56,14 @@ export function SkillsPage() {
         </div>
       </div>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="skills-auto-grid mt-10">
         {visibleSkills.map((skill) => {
           const isProgramming = skill.category === 'Programming';
           const Icon = isProgramming ? Code2 : Cpu;
           return (
             <article
               key={skill.name}
-              className="animate-fade-in-up group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              className="portfolio-card portfolio-card-interactive flex-card-col animate-fade-in-up group p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">

@@ -63,15 +63,11 @@ export function ProjectsPage({ onSelectProject, onNavigate }: ProjectsPageProps)
         </div>
       </div>
 
-      <div
-        className={`mt-10 grid gap-8 ${
-          visibleProjects.length >= 3 ? 'md:grid-cols-2 xl:grid-cols-3' : 'lg:grid-cols-2'
-        }`}
-      >
+      <div className="projects-auto-grid mt-10">
         {visibleProjects.map((project) => (
           <article
             key={project.id}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+            className="portfolio-card portfolio-card-interactive flex-card-col group overflow-hidden"
           >
             <figure className="overflow-hidden border-b border-slate-200 dark:border-slate-800">
               <PortfolioImage

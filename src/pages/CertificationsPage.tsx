@@ -18,11 +18,11 @@ export function CertificationsPage() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <div className="certs-auto-grid mt-10">
         {CERTIFICATIONS_DATA.map((cert) => (
           <article
             key={cert.id}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+            className="portfolio-card portfolio-card-interactive flex-card-col p-6"
           >
             <div>
               <div className="flex items-center justify-between gap-3">

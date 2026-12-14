@@ -82,8 +82,8 @@ export function ContactPage() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+      <div className="two-col-area-grid mt-10">
+        <div className="area-primary portfolio-card p-6 sm:p-8">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Send a Message</h2>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
             All fields are validated before preparing an email draft addressed to{' '}
@@ -248,7 +248,7 @@ export function ContactPage() {
           )}
         </div>
 
-        <aside className="space-y-6 lg:col-span-5">
+        <aside className="area-secondary space-y-6">
           <address className="not-italic rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Direct Channels</h2>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">

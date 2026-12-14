@@ -7,10 +7,70 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ==========================================================================
+   1. CSS CUSTOM PROPERTIES (LIGHT & DARK THEMES)
+   ========================================================================== */
+:root {
+  --color-primary: #0f2447;
+  --color-primary-hover: #1d4ed8;
+  --color-secondary: #1e3a8a;
+  --color-accent: #1d4ed8;
+  --color-bg: #f8fafc;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-card: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-border: #e2e8f0;
+
+  --space-section: 3rem;
+  --space-card: 1.5rem;
+  --space-gap: 1.5rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 10px 25px -10px rgba(15, 36, 71, 0.16);
+  --shadow-elevated: 0 20px 40px -15px rgba(15, 36, 71, 0.18);
+
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-theme: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.dark {
+  --color-primary: #2563eb;
+  --color-primary-hover: #3b82f6;
+  --color-secondary: #60a5fa;
+  --color-accent: #60a5fa;
+  --color-bg: #070d19;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-card: #0f172a;
+  --color-surface-subtle: #0b1426;
+  --color-border: #1e293b;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --shadow-elevated: 0 22px 44px -15px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   2. BASE TYPOGRAPHY, SMOOTH SCROLL & ACCESSIBILITY
+   ========================================================================== */
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: var(--transition-theme);
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,12 +96,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-  }
-
-  .dark :focus-visible {
-    outline-color: #60a5fa;
   }
 }
 
@@ -51,7 +107,8 @@
 
 .navy-hero-gradient {
   background: radial-gradient(circle at 80% 15%, rgba(37, 99, 235, 0.08), transparent 45%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    linear-gradient(180deg, #ffffff 0%, var(--color-bg) 100%);
+  transition: var(--transition-theme);
 }
 
 .dark .navy-hero-gradient {
@@ -59,6 +116,331 @@
     linear-gradient(180deg, #070d19 0%, #0b1426 100%);
 }
 
+/* ==========================================================================
+   3. REUSABLE COMPONENT SURFACES & INTERACTIVE CONTROLS
+   ========================================================================== */
+.portfolio-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), var(--transition-theme);
+}
+
+.portfolio-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.portfolio-surface-subtle {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: var(--transition-theme);
+}
+
+.portfolio-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.portfolio-btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.portfolio-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.portfolio-btn-secondary:hover {
+  background-color: var(--color-surface-subtle);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   4. FLEXBOX LAYOUT ARCHITECTURE
+   ========================================================================== */
+.nav-flex-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 4rem;
+}
+
+.nav-flex-links {
+  display: none;
+  align-items: center;
+  gap: 1.125rem;
+}
+
+.nav-flex-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.nav-mobile-toggle {
+  display: inline-flex;
+}
+
+.nav-mobile-drawer {
+  display: block;
+}
+
+.hero-actions-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-socials-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.flex-card-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* ==========================================================================
+   5. ADVANCED CSS GRID ARCHITECTURE (MOBILE-FIRST DEFAULTS: 320px–480px)
+   ========================================================================== */
+.hero-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "intro"
+    "media"
+    "metrics";
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.hero-area-intro {
+  grid-area: intro;
+  min-width: 0;
+}
+
+.hero-area-media {
+  grid-area: media;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-portrait-frame {
+  width: 100%;
+  max-width: 240px;
+}
+
+.hero-area-metrics {
+  grid-area: metrics;
+  min-width: 0;
+}
+
+.metrics-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+}
+
+.projects-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-gap);
+  align-items: stretch;
+}
+
+.skills-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.certs-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.two-col-area-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "primary"
+    "secondary";
+  gap: 2rem;
+  align-items: start;
+}
+
+.area-primary {
+  grid-area: primary;
+  min-width: 0;
+}
+
+.area-secondary {
+  grid-area: secondary;
+  min-width: 0;
+}
+
+.footer-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "brand"
+    "links"
+    "actions";
+  gap: 2rem;
+  align-items: start;
+}
+
+.footer-area-brand {
+  grid-area: brand;
+}
+
+.footer-area-links {
+  grid-area: links;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem 1.5rem;
+}
+
+.footer-area-actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE MEDIA QUERIES (MOBILE -> TABLET -> LAPTOP -> DESKTOP)
+   ========================================================================== */
+
+/* Mobile: 320px–480px fine-tuning */
+@media (max-width: 480px) {
+  :root {
+    --space-section: 2.25rem;
+    --space-card: 1.25rem;
+    --space-gap: 1.125rem;
+  }
+
+  .hero-actions-flex > a,
+  .hero-actions-flex > button {
+    width: 100%;
+  }
+}
+
+/* Tablet: 481px–768px and above */
+@media (min-width: 481px) {
+  .hero-portrait-frame {
+    max-width: 280px;
+  }
+
+  .footer-grid-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "brand actions"
+      "links links";
+  }
+
+  .footer-area-actions {
+    align-items: flex-end;
+  }
+}
+
+/* Laptop: 769px–1024px and above */
+@media (min-width: 769px) {
+  :root {
+    --space-section: 3.5rem;
+    --space-card: 1.75rem;
+    --space-gap: 1.75rem;
+  }
+
+  .hero-portrait-frame {
+    max-width: 320px;
+  }
+
+  .footer-grid-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-areas: "brand links actions";
+  }
+}
+
+/* Desktop: 1025px and above */
+@media (min-width: 1025px) {
+  .nav-flex-links {
+    display: flex;
+  }
+
+  .nav-mobile-toggle,
+  .nav-mobile-drawer {
+    display: none;
+  }
+
+  .hero-grid-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      "intro media"
+      "metrics metrics";
+    gap: 2.75rem 3rem;
+  }
+
+  .hero-area-media {
+    justify-content: flex-end;
+  }
+
+  .hero-portrait-frame {
+    max-width: 360px;
+  }
+
+  .two-col-area-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-areas: "primary secondary";
+    gap: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   7. KEYFRAME REVEAL ANIMATIONS (COMPOSITOR-ONLY)
+   ========================================================================== */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -73,4 +455,3 @@
 .animate-fade-in-up {
   animation: fadeInUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-

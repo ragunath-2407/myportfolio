@@ -66,15 +66,15 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
     <div>
       <section aria-labelledby="hero-heading" className="navy-hero-gradient border-b border-slate-200 dark:border-slate-800">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="animate-fade-in-up lg:col-span-7">
+          <div className="hero-grid-layout">
+            <div className="hero-area-intro animate-fade-in-up">
               <p className="text-sm font-semibold tracking-wide text-blue-700 dark:text-blue-400">
                 Electronics &amp; Communication Engineering
               </p>
 
               <h1
                 id="hero-heading"
-                className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
+                className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
               >
                 {PROFILE_DATA.name}
               </h1>
@@ -99,14 +99,14 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                 {PROFILE_DATA.about}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="hero-actions-flex mt-8">
                 <a
                   href="/projects"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/projects');
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-[#0F2447] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+                  className="portfolio-btn-primary"
                 >
                   <span>View My Projects</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -115,7 +115,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                 <a
                   href={PROFILE_DATA.resumePdfUrl}
                   download="Ragunath_M_Resume.pdf"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+                  className="portfolio-btn-secondary"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume</span>
@@ -127,13 +127,13 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     e.preventDefault();
                     onNavigate('/contact');
                   }}
-                  className="inline-flex min-h-[44px] items-center whitespace-nowrap shrink-0 rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:text-white"
+                  className="portfolio-btn-secondary"
                 >
                   Contact Me
                 </a>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-6 border-t border-slate-200/80 pt-5 text-sm dark:border-slate-800">
+              <div className="hero-socials-flex mt-7 border-t border-slate-200/80 pt-5 text-sm dark:border-slate-800">
                 <a
                   href={PROFILE_DATA.linkedin}
                   target="_blank"
@@ -162,8 +162,8 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
               </div>
             </div>
 
-            <div className="animate-fade-in-up flex justify-center lg:col-span-5 lg:justify-end">
-              <figure className="relative w-full max-w-sm">
+            <div className="hero-area-media animate-fade-in-up">
+              <figure className="hero-portrait-frame relative">
                 <div className="aspect-square overflow-hidden rounded-full border-4 border-white bg-slate-100 shadow-xl ring-1 ring-slate-200 dark:border-slate-800 dark:bg-slate-900 dark:ring-slate-700">
                   <PortfolioImage
                     src={PROFILE_DATA.profileImage}
@@ -177,47 +177,47 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                 </figcaption>
               </figure>
             </div>
-          </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-4 border-t border-slate-200 pt-8 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-800">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Education</p>
-              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
-                B.E. ECE (2029)
-              </p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                V.S.B Engineering College, Karur
-              </p>
-            </div>
+            <div className="hero-area-metrics metrics-auto-grid border-t border-slate-200 pt-8 dark:border-slate-800">
+              <div className="portfolio-card p-5">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Education</p>
+                <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                  B.E. ECE (2029)
+                </p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  V.S.B Engineering College, Karur
+                </p>
+              </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Internship</p>
-              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
-                {EXPERIENCE_DATA.organization}
-              </p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                {EXPERIENCE_DATA.role}
-              </p>
-            </div>
+              <div className="portfolio-card p-5">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Internship</p>
+                <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                  {EXPERIENCE_DATA.organization}
+                </p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  {EXPERIENCE_DATA.role}
+                </p>
+              </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Hardware Projects</p>
-              <p className="mt-1 font-display text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                {PROJECTS_DATA.length} Completed Builds
-              </p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                ESP32/Arduino · Embedded C · IoT
-              </p>
-            </div>
+              <div className="portfolio-card p-5">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Hardware Projects</p>
+                <p className="mt-1 font-display text-base font-bold tabular-nums text-slate-900 dark:text-white">
+                  {PROJECTS_DATA.length} Completed Builds
+                </p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  ESP32/Arduino · Embedded C · IoT
+                </p>
+              </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Hackathons</p>
-              <p className="mt-1 font-display text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                {HACKATHONS_DATA.length} × 24-Hour Events
-              </p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                NEXORA · Hack the Horizon 2.0
-              </p>
+              <div className="portfolio-card p-5">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Hackathons</p>
+                <p className="mt-1 font-display text-base font-bold tabular-nums text-slate-900 dark:text-white">
+                  {HACKATHONS_DATA.length} × 24-Hour Events
+                </p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  NEXORA · Hack the Horizon 2.0
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -249,11 +249,11 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
           </a>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="projects-auto-grid mt-8">
           {PROJECTS_DATA.map((project) => (
             <article
               key={project.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow duration-200 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              className="portfolio-card portfolio-card-interactive flex-card-col group overflow-hidden"
             >
               <div>
                 <figure className="overflow-hidden border-b border-slate-200 dark:border-slate-800">

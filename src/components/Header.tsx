@@ -29,7 +29,7 @@ export function Header({ currentPage, onNavigate, isDark, onToggleTheme }: Heade
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#070D19]/90">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#070D19]/90">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -37,7 +37,7 @@ export function Header({ currentPage, onNavigate, isDark, onToggleTheme }: Heade
         Skip to main content
       </a>
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="nav-flex-bar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
@@ -46,7 +46,7 @@ export function Header({ currentPage, onNavigate, isDark, onToggleTheme }: Heade
           Ragunath M
         </a>
 
-        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-5">
+        <nav aria-label="Main navigation" className="nav-flex-links">
           {NAV_ROUTES.map((route) => {
             const isActive = currentPage === route.id;
             return (
@@ -73,7 +73,7 @@ export function Header({ currentPage, onNavigate, isDark, onToggleTheme }: Heade
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="nav-flex-actions">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -94,7 +94,7 @@ export function Header({ currentPage, onNavigate, isDark, onToggleTheme }: Heade
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 xl:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="nav-mobile-toggle h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -109,7 +109,7 @@ export function Header({ currentPage, onNavigate, isDark, onToggleTheme }: Heade
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-slate-200 bg-white px-4 py-4 xl:hidden dark:border-slate-800 dark:bg-[#0B1426]"
+          className="nav-mobile-drawer border-t border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-[#0B1426]"
         >
           <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
             {NAV_ROUTES.map((route) => {
